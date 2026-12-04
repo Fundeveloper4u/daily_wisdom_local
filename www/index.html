@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2efe4">
+<title>Daily Wisdom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div><p class="eyebrow">A PERSONAL QUOTE JOURNAL</p><h1>Daily Wisdom</h1></div>
+    <span class="local-pill">● STORED ON THIS DEVICE</span>
+  </header>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-tab="create">Create post</button>
+    <button class="tab" data-tab="library">Quote library <span id="count">0</span></button>
+    <button class="tab" data-tab="backup">Backup</button>
+  </nav>
+
+  <section id="create" class="page active">
+    <div class="layout">
+      <form id="quoteForm" class="panel">
+        <p class="eyebrow">01 / CONTENT</p><h2>Today's thought</h2>
+        <label for="quote">Quote</label>
+        <textarea id="quote" rows="5" placeholder="Write or paste your quote..." required></textarea>
+        <label for="author">Author</label>
+        <input id="author" placeholder="e.g. Sri Aurobindo">
+        <label for="postDate">Date</label>
+        <input id="postDate" type="date">
+        <label for="footer">Footer text</label>
+        <input id="footer" value="A MOMENT OF STILLNESS">
+        <div class="actions">
+          <button class="primary" type="submit">Save quote</button>
+          <button class="secondary" type="button" id="download">Download PNG</button>
+        </div>
+        <p class="note" id="message" aria-live="polite">Your quotes stay in this device's browser storage.</p>
+      </form>
+
+      <div class="preview-wrap">
+        <div class="preview-heading"><div><p class="eyebrow">02 / PREVIEW</p><h2>Instagram portrait</h2></div><span>1080 × 1350</span></div>
+        <div class="poster" id="poster">
+          <div class="poster-head"><b>DAILY WISDOM</b><span id="pDate"></span></div>
+          <div class="line"></div>
+          <div class="quote-area"><b class="quote-label">QUOTE OF THE DAY</b><p id="pQuote">Your quote will appear here.</p></div>
+          <div class="line"></div>
+          <div class="poster-foot"><h3 id="pAuthor">Author</h3><p>DAILY REFLECTION · WISDOM FOR LIFE</p><span id="pFooter">A MOMENT OF STILLNESS</span></div>
+        </div>
+        <p class="note center">The downloaded PNG is rendered at full resolution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" class="page">
+    <div class="panel">
+      <div class="section-row"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Saved quotes</h2></div><button class="secondary" id="refresh">Refresh</button></div>
+      <div id="quoteList" class="quote-list"><p class="note">No saved quotes yet. Create your first post.</p></div>
+    </div>
+  </section>
+
+  <section id="backup" class="page">
+    <div class="panel backup-panel">
+      <p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2>Backup & restore</h2>
+      <p>Export your saved quotes to a JSON file. Keep a copy somewhere safe and import it on another device when needed.</p>
+      <button class="primary" id="exportBackup">Export backup</button>
+      <label for="importFile">Restore from backup file</label>
+      <input id="importFile" type="file" accept="application/json,.json">
+      <p class="note" id="backupMessage" aria-live="polite">Backups are manual. Devices do not synchronize automatically.</p>
+    </div>
+  </section>
+
+  <footer>DAILY WISDOM <span>PRIVATE BY DESIGN · OFFLINE READY</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>

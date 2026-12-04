@@ -1,0 +1,6 @@
+{
+  "appId": "com.dailywisdom.app",
+  "appName": "Daily Wisdom",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
