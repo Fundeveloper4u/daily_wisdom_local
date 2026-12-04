@@ -16,3 +16,25 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:42px;display
 @media(max-width:560px){.inline-fields{grid-template-columns:1fr}.theme-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.scripture-library-list{grid-template-columns:1fr}.manage-row{flex-wrap:wrap}.manage-row input{flex-basis:100%}}
 
 .catalog-entry{margin-top:9px;padding:11px;background:#f7f3eb;border:1px solid #e5ddcf;border-radius:10px}.catalog-entry[hidden]{display:none}.catalog-entry input{width:100%;border:1px solid #ddd8cd;border-radius:8px;background:#fffefa;padding:11px 12px;color:#302f2a;font:inherit}.catalog-entry-actions{display:flex;align-items:center;gap:12px;margin-top:9px}.text-action{border:0;background:transparent;color:#776b58;padding:8px;cursor:pointer;font:inherit;font-size:13px}
+
+
+/* Phase 3 — thought studio and background library */
+.thought-editor-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(320px,1.1fr);gap:28px;align-items:start}
+.thought-editor-grid .panel{min-width:0}
+.thought-poster{width:100%;max-width:500px;aspect-ratio:4/5;margin:0 auto;padding:8% 9%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:#F4EBDD;color:#403A32;box-shadow:0 12px 35px #37342b18;overflow:hidden}
+.thought-poster-kicker{font:600 clamp(8px,1vw,12px) Arial,sans-serif;letter-spacing:.24em}
+.thought-poster-title{font:italic clamp(18px,2.3vw,28px) Georgia,serif;margin-top:auto;padding-top:14%;max-width:100%;overflow-wrap:anywhere}
+.thought-poster-body{font:clamp(15px,2vw,24px)/1.55 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:auto 0;padding:7% 0}
+.thought-poster-date{font:10px Arial,sans-serif;letter-spacing:.12em}
+.background-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:16px}
+.background-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffefa}
+.background-swatch{height:100px;border-radius:6px;background-size:cover;background-position:center;border:1px solid #00000012}
+.background-card strong{font:14px var(--sans);overflow-wrap:anywhere}
+.background-card small{font:11px var(--sans);color:var(--muted)}
+.background-card button{margin-top:4px}
+.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#backgroundColor{width:100%;height:44px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.quote-item .card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.quote-item .card-actions button{font-size:12px;padding:7px 10px}
+@media(max-width:850px){.thought-editor-grid{grid-template-columns:1fr}.thought-editor-grid .scripture-preview-shell{position:static;max-width:500px;margin:0 auto;width:100%}}
+@media(max-width:560px){.inline-fields{grid-template-columns:1fr}.background-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
