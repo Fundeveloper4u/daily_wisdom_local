@@ -3,75 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2efe4">
-<title>Daily Wisdom</title>
+<meta name="theme-color" content="#f6f3ec">
+<title>Capture It</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="app">
+<div class="app-shell">
   <header class="topbar">
-    <div><p class="eyebrow">A PERSONAL QUOTE JOURNAL</p><h1>Daily Wisdom</h1></div>
-    <span class="local-pill">● STORED ON THIS DEVICE</span>
+    <button class="brand" type="button" data-open-page="home" aria-label="Go to home">
+      <span class="brand-mark" aria-hidden="true">ci</span>
+      <span><span class="eyebrow">A PERSONAL PUBLISHING STUDIO</span><strong>Capture It</strong></span>
+    </button>
+    <span class="local-pill"><span class="status-dot"></span> STORED ON THIS DEVICE</span>
   </header>
 
-  <nav class="tabs" aria-label="Main navigation">
-    <button class="tab active" data-tab="create">Create post</button>
-    <button class="tab" data-tab="library">Quote library <span id="count">0</span></button>
-    <button class="tab" data-tab="backup">Backup</button>
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-item active" type="button" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+    <button class="nav-item" type="button" data-page="library"><span class="nav-icon">▦</span>My Library <span id="count" class="nav-count">0</span></button>
+    <button class="nav-item" type="button" data-page="backgrounds"><span class="nav-icon">◐</span>Backgrounds</button>
+    <button class="nav-item" type="button" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
   </nav>
 
-  <section id="create" class="page active">
-    <div class="layout">
-      <form id="quoteForm" class="panel">
-        <p class="eyebrow">01 / CONTENT</p><h2>Today's thought</h2>
-        <label for="quote">Quote</label>
-        <textarea id="quote" rows="5" placeholder="Write or paste your quote..." required></textarea>
-        <label for="author">Author</label>
-        <input id="author" placeholder="e.g. Sri Aurobindo">
-        <label for="postDate">Date</label>
-        <input id="postDate" type="date">
-        <label for="footer">Footer text</label>
-        <input id="footer" value="A MOMENT OF STILLNESS">
-        <div class="actions">
-          <button class="primary" type="submit">Save quote</button>
-          <button class="secondary" type="button" id="download">Download PNG</button>
-        </div>
-        <p class="note" id="message" aria-live="polite">Your quotes stay in this device's browser storage.</p>
-      </form>
-
-      <div class="preview-wrap">
-        <div class="preview-heading"><div><p class="eyebrow">02 / PREVIEW</p><h2>Instagram portrait</h2></div><span>1080 × 1350</span></div>
-        <div class="poster" id="poster">
-          <div class="poster-head"><b>DAILY WISDOM</b><span id="pDate"></span></div>
-          <div class="line"></div>
-          <div class="quote-area"><b class="quote-label">QUOTE OF THE DAY</b><p id="pQuote">Your quote will appear here.</p></div>
-          <div class="line"></div>
-          <div class="poster-foot"><h3 id="pAuthor">Author</h3><p>DAILY REFLECTION · WISDOM FOR LIFE</p><span id="pFooter">A MOMENT OF STILLNESS</span></div>
-        </div>
-        <p class="note center">The downloaded PNG is rendered at full resolution.</p>
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="home-intro">
+        <p class="eyebrow">A SPACE FOR WORDS THAT MATTER</p>
+        <h1>What would you like<br class="desktop-break"> to create today?</h1>
+        <p class="intro-copy">Collect wisdom, preserve meaningful passages, and give your own thoughts a place to live.</p>
       </div>
-    </div>
-  </section>
 
-  <section id="library" class="page">
-    <div class="panel">
-      <div class="section-row"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Saved quotes</h2></div><button class="secondary" id="refresh">Refresh</button></div>
-      <div id="quoteList" class="quote-list"><p class="note">No saved quotes yet. Create your first post.</p></div>
-    </div>
-  </section>
+      <div class="category-grid">
+        <button class="category-card daily-card" type="button" data-open-page="daily-wisdom">
+          <span class="card-number">01 / DAILY PRACTICE</span>
+          <span class="category-symbol" aria-hidden="true">✳</span>
+          <span class="category-title">Daily Wisdom</span>
+          <span class="category-description">A thought for the day. Create a considered quote post in your existing style.</span>
+          <span class="card-action">Open editor <span aria-hidden="true">↗</span></span>
+        </button>
 
-  <section id="backup" class="page">
-    <div class="panel backup-panel">
-      <p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2>Backup & restore</h2>
-      <p>Export your saved quotes to a JSON file. Keep a copy somewhere safe and import it on another device when needed.</p>
-      <button class="primary" id="exportBackup">Export backup</button>
-      <label for="importFile">Restore from backup file</label>
-      <input id="importFile" type="file" accept="application/json,.json">
-      <p class="note" id="backupMessage" aria-live="polite">Backups are manual. Devices do not synchronize automatically.</p>
-    </div>
-  </section>
+        <button class="category-card scripture-card" type="button" data-open-page="scriptures">
+          <span class="card-number">02 / TIMELESS WORDS</span>
+          <span class="category-symbol" aria-hidden="true">❧</span>
+          <span class="category-title">Lines from Scriptures</span>
+          <span class="category-description">Passages from Savitri, Sri Aurobindo, Swami Vivekananda, Sri Ramakrishna and other works.</span>
+          <span class="card-action">Open scripture studio <span aria-hidden="true">↗</span></span>
+        </button>
 
-  <footer>DAILY WISDOM <span>PRIVATE BY DESIGN · OFFLINE READY</span></footer>
-</main>
-<script src="app.js"></script>
-</body></html>
+        <button class="category-card thoughts-card" type="button" data-open-page="thoughts">
+          <span class="card-number">03 / PERSONAL REFLECTIONS</span>
+          <span class="category-symbol" aria-hidden="true">✎</span>
+          <span class="category-title">Random Thoughts</span>
+          <span class="category-description">Your own observations, questions, ideas and reflections.</span>
+          <span class="card-action">Open thought studio <span aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+      <div class="home-note"><span class="note-mark">✦</span><span>Made for thoughtful creation. Your words and saved posts stay on this device.</span></div>
+    </section>
+
+    <!-- EXISTING DAILY WISDOM EDITOR: IDs and behaviour retained -->
+    <section id="daily-wisdom" class="page">
+      <div class="page-heading">
+        <button class="back-link" type="button" data-open-page="home">← Home</button>
+        <p class="eyebrow">01 / DAILY PRACTICE</p>
+        <h1>Daily Wisdom</h1>
+        <p class="intro-copy">Create a thought for the day.</p>
+      </div>
+      <div class="layout">
+        <form id="quoteForm" class="panel">
+          <p class="eyebrow">01 / CONTENT</p><h2>Today's thought</h2>
+          <label for="quote">Quote</label>
+          <textarea id="quote" rows="5" placeholder="Write or paste your quote..." required></textarea>
+          <label for="author">Author</label>
+          <input id="author" placeholder="e.g. Sri Aurobindo">
+          <label for="postDate">Date</label>
+          <input id="postDate" type="date">
+          <label for="dailyBackground">Background</label><select id="dailyBackground"></select>\n          <label for="footer">Footer text</label>
+          <input id="footer" value="A MOMENT OF STILLNESS">
+          <div class="actions">
+            <button class="primary" type="submit">Save quote</button>
+            <button class="secondary" type="button" id="download">Download PNG</button>
+          </div>
+          <p class="note" id="message" aria-live="polite">Your quotes stay in this device's local storage.</p>
+        </form>
+
+        <div class="preview-wrap">
+          <div class="preview-heading"><div><p class="eyebrow">02 / PREVIEW</p><h2>Instagram portrait</h2></div><span>1080 × 1350</span></div>
+          <div class="poster" id="poster">
+            <div class="poster-head"><b>DAILY WISDOM</b><span id="pDate"></span></div>
+            <div class="line"></div>
+            <div class="quote-area"><b class="quote-label">QUOTE OF THE DAY</b><p id="pQuote">Your quote will appear here.</p></div>
+            <div class="line"></div>
+            <div class="poster-foot"><h3 id="pAuthor">Author</h3><p>DAILY REFLECTION · WISDOM FOR LIFE</p><span id="pFooter">A MOMENT OF STILLNESS</span></div>
+          </div>
+          <p class="note center">The downloaded PNG is rendered at full resolution.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2: LINES FROM SCRIPTURES -->
+    <section id="scriptures" class="page">
+      <div class="page-heading"><button class="back-link" type="button" data-open-page="home">← Home</button><p class="eyebrow">02 / TIMELESS WORDS</p><h1>Lines from Scriptures</h1><p class="intro-copy">Preserve passages by author and work, then shape them into literary quote cards.</p></div>
+      <div class="scripture-editor-grid">
+        <form id="scriptureForm" class="panel scripture-form">
+          <p class="eyebrow">01 / YOUR PASSAGE</p><h2 id="scriptureFormTitle">Create a passage</h2>
+          <div class="field-group"><label for="scriptureAuthor">Author</label><div class="manage-row"><select id="scriptureAuthor" required></select><button class="small-action" type="button" id="addAuthor">+ Author</button></div><div class="catalog-entry" id="authorEntry" hidden><input id="newAuthorName" type="text" placeholder="Enter author name" maxlength="100"><div class="catalog-entry-actions"><button class="small-action" type="button" id="saveAuthor">Save author</button><button class="text-action" type="button" id="cancelAuthor">Cancel</button></div></div></div>
+          <div class="field-group"><label for="scriptureWork">Work</label><div class="manage-row"><select id="scriptureWork" required></select><button class="small-action" type="button" id="addWork">+ Work</button></div><div class="catalog-entry" id="workEntry" hidden><input id="newWorkName" type="text" placeholder="Enter work title" maxlength="150"><div class="catalog-entry-actions"><button class="small-action" type="button" id="saveWork">Save work</button><button class="text-action" type="button" id="cancelWork">Cancel</button></div></div></div>
+          <div class="field-group"><label for="scriptureText">Passage</label><textarea id="scriptureText" rows="7" placeholder="Write or paste the passage exactly as it appears in the source..." required></textarea><span class="field-hint">Line breaks are preserved in the image. Add only text you want to publish.</span></div>
+          <div class="field-group"><label for="scriptureReference">Reference (optional)</label><input id="scriptureReference" placeholder="e.g. Savitri, Book I, Canto IV"></div>
+          <div class="toggle-row"><label><input id="showScriptureAuthor" type="checkbox" checked> Show author</label><label><input id="showScriptureWork" type="checkbox" checked> Show work</label><label><input id="showScriptureReference" type="checkbox"> Show reference</label></div>
+          <div class="field-group"><label for="scriptureBackground">Background</label><select id="scriptureBackground"></select><div id="scriptureThemes" class="theme-picker" hidden></div></div>
+          <div class="field-group"><label for="scriptureStatus">Save as</label><select id="scriptureStatus"><option value="saved">Saved post</option><option value="draft">Draft</option></select></div>
+          <div class="actions"><button class="primary" type="submit" id="saveScripture">Save passage</button><button class="secondary" type="button" id="downloadScripture">Download PNG</button><button class="secondary" type="button" id="cancelScriptureEdit" hidden>Cancel edit</button></div>
+          <p class="note" id="scriptureMessage" aria-live="polite">Passages and your author/work list stay on this device.</p>
+          <div class="author-work-note">You can add authors and works as your collection grows. The app does not automatically insert or fetch quotations; you control the exact source text.</div>
+        </form>
+        <div class="scripture-preview-shell">
+          <div class="preview-heading"><div><p class="eyebrow">02 / PREVIEW</p><h2>Literary portrait</h2></div><span>1080 × 1350</span></div>
+          <div id="scripturePoster" class="scripture-poster theme-parchment"><div class="poster-kicker">LINES FROM SCRIPTURES</div><div class="scripture-rule"></div><div class="scripture-body" id="previewScriptureText">Your passage will appear here.</div><div><div class="scripture-rule"></div><div class="scripture-attribution" id="previewScriptureAuthor">Sri Aurobindo</div><div class="scripture-attribution scripture-work" id="previewScriptureWork">Savitri</div><div class="scripture-reference" id="previewScriptureReference"></div></div><div class="scripture-footer">A MOMENT WITH TIMELESS WORDS</div></div>
+          <p class="note center">The PNG is rendered at 1080 × 1350 pixels.</p>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="panel"><div class="section-row"><div><p class="eyebrow">03 / YOUR COLLECTION</p><h2>Saved passages</h2></div><span id="scriptureCount" class="status-chip">0 passages</span></div><input id="scriptureSearch" class="library-search" type="search" placeholder="Search passage, author, work or reference..."><div id="scriptureLibrary" class="scripture-library-list"><p class="note">No passages saved yet.</p></div></div>
+    </section>
+
+    <!-- PHASE 3: RANDOM THOUGHTS -->
+    <section id="thoughts" class="page">
+      <div class="page-heading"><button class="back-link" type="button" data-open-page="home">← Home</button><p class="eyebrow">03 / PERSONAL REFLECTIONS</p><h1>Random Thoughts</h1><p class="intro-copy">A quiet space for your own ideas and observations.</p></div>
+      <div class="thought-editor-grid">
+        <form id="thoughtForm" class="panel">
+          <p class="eyebrow">01 / YOUR WORDS</p><h2 id="thoughtFormTitle">Write a thought</h2>
+          <label for="thoughtTitle">Title <span class="field-hint">(optional)</span></label>
+          <input id="thoughtTitle" maxlength="120" placeholder="A short title, if you wish">
+          <label for="thoughtText">Thought</label>
+          <textarea id="thoughtText" rows="8" placeholder="Write your thought, observation or question..." required></textarea>
+          <label for="thoughtDate">Date <span class="field-hint">(optional)</span></label>
+          <input id="thoughtDate" type="date">
+          <label for="thoughtBackground">Background</label>
+          <select id="thoughtBackground"></select>
+          <label for="thoughtStatus">Save as</label>
+          <select id="thoughtStatus"><option value="saved">Saved post</option><option value="draft">Draft</option></select>
+          <div class="actions"><button class="primary" type="submit" id="saveThought">Save thought</button><button class="secondary" type="button" id="downloadThought">Download PNG</button><button class="secondary" type="button" id="cancelThoughtEdit" hidden>Cancel edit</button></div>
+          <p class="note" id="thoughtMessage" aria-live="polite">Your thoughts stay on this device.</p>
+        </form>
+        <div class="scripture-preview-shell"><div class="preview-heading"><div><p class="eyebrow">02 / PREVIEW</p><h2>Personal reflection</h2></div><span>1080 × 1350</span></div>
+          <div id="thoughtPoster" class="thought-poster"><div class="thought-poster-kicker">RANDOM THOUGHTS</div><div class="thought-poster-title" id="previewThoughtTitle"></div><div class="thought-poster-body" id="previewThoughtText">Your thought will appear here.</div><div class="thought-poster-date" id="previewThoughtDate"></div></div>
+          <p class="note center">The PNG is rendered at 1080 × 1350 pixels.</p>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="panel"><div class="section-row"><div><p class="eyebrow">03 / YOUR COLLECTION</p><h2>Saved thoughts</h2></div><span id="thoughtCount" class="status-chip">0 thoughts</span></div><input id="thoughtSearch" class="library-search" type="search" placeholder="Search title or thought..."><div id="thoughtLibrary" class="scripture-library-list"></div></div>
+    </section>
+    <!-- LIBRARY: existing quote records remain visible -->
+    <section id="library" class="page">
+      <div class="page-heading"><p class="eyebrow">YOUR COLLECTION</p><h1>My Library</h1><p class="intro-copy">A searchable home for your quotes, scripture passages and original thoughts.</p></div>
+      <div class="panel library-panel">
+        <div class="section-row"><div><p class="eyebrow">DAILY WISDOM</p><h2>Saved quotes</h2></div><button class="secondary" id="refresh">Refresh</button></div><input id="librarySearch" class="library-search" type="search" placeholder="Search your quotes...">
+        <div id="quoteList" class="quote-list"><p class="note">No saved quotes yet. Create your first post.</p></div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="panel"><div class="section-row"><div><p class="eyebrow">LINES FROM SCRIPTURES</p><h2>Saved passages</h2></div><span id="libraryScriptureCount" class="status-chip">0 passages</span></div><div id="libraryScriptureList" class="scripture-library-list"><p class="note">No scripture passages yet.</p></div></div>
+    </section>
+
+    <!-- PHASE 3: BACKGROUND LIBRARY -->
+    <section id="backgrounds" class="page">
+      <div class="page-heading"><p class="eyebrow">YOUR VISUAL LANGUAGE</p><h1>Backgrounds</h1><p class="intro-copy">Choose a visual atmosphere for any post. Your presets are stored locally.</p></div>
+      <div class="panel"><p class="eyebrow">BUILT-IN COLLECTION</p><h2>Choose a background</h2><div id="backgroundGallery" class="background-gallery"></div></div>
+      <div class="section-divider"></div>
+      <div class="panel"><p class="eyebrow">MAKE IT YOURS</p><h2>Create a reusable background</h2>
+        <div class="inline-fields"><div><label for="backgroundName">Name</label><input id="backgroundName" maxlength="60" placeholder="e.g. Morning paper"></div><div><label for="backgroundColor">Solid colour</label><input id="backgroundColor" type="color" value="#e8dfcf"></div></div>
+        <div class="actions"><button class="primary" type="button" id="saveColorBackground">Save colour preset</button></div>
+        <label for="backgroundImageFile">Or upload an image</label><input id="backgroundImageFile" type="file" accept="image/*">
+        <p class="note" id="backgroundMessage" aria-live="polite">Uploaded images are stored in this browser's local database. Large images use more device storage.</p>
+      </div>
+      <div class="section-divider"></div><div class="panel"><p class="eyebrow">YOUR COLLECTION</p><h2>Custom backgrounds</h2><div id="customBackgrounds" class="background-gallery"></div></div>
+    </section>
+    <!-- SETTINGS: backup retained -->
+    <section id="settings" class="page">
+      <div class="page-heading"><p class="eyebrow">LOCAL BY DESIGN</p><h1>Settings</h1><p class="intro-copy">Your content belongs to you. Manage backups and local data here.</p></div>
+      <div class="panel backup-panel">
+        <p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2>Backup & restore</h2>
+        <p>Export quotes, scripture passages, original thoughts, authors, works and custom backgrounds to one JSON file. Import it on another device to restore your collection.</p>
+        <div class="actions"><button class="primary" id="exportBackup">Export backup</button></div>
+        <label for="importFile">Restore from backup file</label>
+        <input id="importFile" type="file" accept="application/json,.json">
+        <p class="note" id="backupMessage" aria-live="polite">Backups are manual. Devices do not synchronize automatically.</p>
+      </div>
+      <div class="privacy-note"><span>●</span><div><strong>Private by design</strong><p>No account, cloud database or automatic synchronisation is used.</p></div></div>
+    </section>
+  </main>
+
+  <footer><span>CAPTURE IT</span><span>PRIVATE BY DESIGN · OFFLINE READY</span></footer>
+</div>
+<script src="app.js"></script>\n<script src="phase3.js"></script>
+</body>
+</html>

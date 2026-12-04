@@ -70,6 +70,15 @@ If port 8000 is already in use, run `py -m http.server 8001 --directory www` and
 - Use the Backup tab to export JSON on one device and import it on another.
 - Do not clear app storage/browser data before exporting a backup.
 
+## Phase 3 features
+
+- Random Thoughts editor with optional title and date, drafts, saved posts, editing, duplication, deletion and PNG export.
+- Shared Backgrounds library with built-in themes, custom solid-colour presets and uploaded image backgrounds.
+- Background choices can be applied independently to Daily Wisdom, Lines from Scriptures and Random Thoughts.
+- Library includes all three content categories, with category-specific search and post actions.
+- JSON backup/restore includes quotes, authors, works, scripture passages, thoughts and custom backgrounds.
+- Existing quote data is retained. The IndexedDB schema upgrades from version 3 to version 4 when the updated app first opens.
+
 ## Current stage / limitations
 
 The Android native project is generated in `android/`. Build a debug APK from PowerShell in the project folder:
@@ -80,4 +89,4 @@ The Android native project is generated in `android/`. Build a debug APK from Po
 
 The APK is written to `android\app\build\outputs\apk\debug\app-debug.apk`. On a fresh copy without the `android` folder, run `npm install` and `npx cap add android` first.
 
-The browser-based PNG download is implemented. On Android, verify download behaviour on your device; a later native share/save integration can make saving to the Gallery and sharing to Instagram more seamless.
+The browser-based PNG download is implemented for all three categories. On Android, verify download behaviour on your device; native Gallery save/share integration remains a possible future enhancement. Uploaded backgrounds are stored locally in IndexedDB; keep image files reasonably small.
